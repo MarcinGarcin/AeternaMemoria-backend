@@ -1,6 +1,5 @@
 package com.AeternaMemoria.Item;
 
-import com.AeternaMemoria.User.User;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -13,6 +12,6 @@ import lombok.Setter;
 public class Item {
     String name;
     int size;
-    User owner;
+    String user;
     Type type;
 }
