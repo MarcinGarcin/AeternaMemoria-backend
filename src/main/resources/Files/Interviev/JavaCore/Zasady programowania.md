@@ -1,0 +1,13 @@
+- KISS - Keep it stupid simple - zachęca do utrzymywania prostoty kodu i unikania zbędnej złożoności.
+- DRY - Don't repeat yourself - skupia się na unikaniu powielania kodu poprzez centralizację logiki.
+- YAGNI - You Aren’t Gonna Need It - unikanie tworzenia funkcji i rozwiązań, które nie są bezpośrednio potrzebne w danym momencie.
+- SOLID:
+     - Single responsibility principle - Klasa powinna mieć jedną odpowiedzialność i powinna odpowiadać za jedną część funkcjonalnosci kodu inaczej staje się trudna do zrozumienia i testowania
+     - Open/Closed Principle - Obiekty powinny byc otwarte na rozbudowe ale zamkniete na modyfikacje oznacza to że nowe dodawanie nowych funkcjonalnosci nie powinno wymagać modyfikacji istniejącego kodu
+     - Liskov Substitution Principle - Zastąpienie obiektu klasy bazowej obiektem klasy pochodnej nie powinno zmieniać oczekiwanych zachowań programu.
+     - Interface Segregation Principle - Zamiast tworzyć jeden ogromny interfejs, który zawiera wszystkie metody, lepiej jest podzielić go na mniejsze, bardziej specyficzne interfejsy.
+     - Dependency Inversion Principle - Moduły wysokiego poziomu (np. biznesowa logika aplikacji) nie powinny zależeć od modułów niskiego poziomu (np. konkretne implementacje). Zamiast tego oba powinny zależeć od abstrakcji (np. interfejsów).
+ - LoD - law of demeter - Zasada, która mówi, że obiekt powinien znać tylko swoje bezpośrednie zależności, a nie "głębsze" szczegóły implementacyjne innych obiektów. Oznacza to, że obiekt nie powinien wywoływać metod obiektów, które są właściwościami innych obiektów.
+ - Composition over inheritance - Zasada, która mówi, że kompozycja (tworzenie obiektów z innych obiektów) jest często lepsza niż dziedziczenie. Kompozycja pozwala na większą elastyczność i zmniejsza złożoność. Dziedziczenie może prowadzić do silnych zależności między klasami, które są trudne do zarządzania.
+ - Avoid Premature Optimization - nie należy optymalizować kodu, zanim nie będziemy mieć dowodów na to, że optymalizacja jest rzeczywiście potrzebna. Optymalizacja przedwcześnie może prowadzić do komplikacji, które nie przynoszą realnych korzyści.
+ - Enkapsulacja - dane obiektu powinny być ukryte przed światem zewnętrznym i dostępne tylko poprzez dobrze zdefiniowane metody. Dzięki temu ograniczamy ryzyko niekontrolowanego dostępu do danych oraz zwiększamy bezpieczeństwo i elastyczność systemu.

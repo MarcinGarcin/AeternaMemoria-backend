@@ -1,0 +1,1 @@
+String buffer używamy wtedy gdy chcemy, pracowac na stringach na wielu wątkach jest wolniejszy od String buildera który nie jest thread safe czyli nie wspiera synchronizacji.

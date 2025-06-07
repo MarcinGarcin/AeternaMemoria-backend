@@ -14,4 +14,5 @@ public class Item {
     int size;
     String user;
     Type type;
+    String path;
 }

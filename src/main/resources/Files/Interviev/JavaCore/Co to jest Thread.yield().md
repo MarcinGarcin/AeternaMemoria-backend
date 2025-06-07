@@ -1,0 +1,1 @@
+Thread.yield() to metoda statyczna w klasie Thread, która sugeruje systemowi operacyjnemu, aby dawał szansę innym wątkom do wykonania w tej samej chwili, zamiast pozwalać bieżącemu wątkowi kontynuować pracę. Jest ona tylko sugestią dla systemu i nie daje gwarancji

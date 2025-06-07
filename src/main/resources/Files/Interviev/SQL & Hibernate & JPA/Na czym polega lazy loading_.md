@@ -1,0 +1,1 @@
+Lazy loading to technika optymalizacji wydajności, polegająca na opóźnionym ładowaniu zasobów  do momentu, gdy są one faktycznie potrzebne. Pozwala to na zmniejszenie początkowego czasu ładowania aplikacji lub strony internetowej oraz efektywne zarządzanie pamięcią i zasobami systemowymi.

@@ -1,0 +1,1 @@
+typy prymitywne nie mają metod, jednak java dostarcza typy opakowujące wrappery, które reprezentują prymitywne typy danych w postaci obiektów

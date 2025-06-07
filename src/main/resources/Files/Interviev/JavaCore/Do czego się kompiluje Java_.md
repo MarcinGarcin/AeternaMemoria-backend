@@ -1,0 +1,2 @@
+1. Pliki źródłowe .java są kompilowane przez javac do formatu bytecode który jest międzyplatformowy i jest przechowywany w plikach z rozszerzeniem .class
+2. JVM interpretuje lub kompiluje ten bytecode do natywnego kodu maszynowego specyficznego dla platformy, na której jest uruchamiana aplikacja. JVM działa jako warstwa pośrednia, która zapewnia przenośność kodu Java.

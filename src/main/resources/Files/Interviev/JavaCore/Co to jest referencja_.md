@@ -1,0 +1,1 @@
+referencja to odniesienie do obiektu w pamięci, a nie sam obiekt. Kiedy tworzysz zmienną obiektową, ta zmienna nie przechowuje samego obiektu, lecz adres do miejsca w pamięci, w którym ten obiekt się znajduje.
