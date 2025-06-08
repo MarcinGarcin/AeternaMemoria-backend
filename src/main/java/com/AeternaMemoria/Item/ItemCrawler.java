@@ -33,7 +33,7 @@ public class ItemCrawler {
              return List.of(); 
         }
 
-        try (Stream<Path> paths = Files.walk(fullPath)) {
+        try (Stream<Path> paths = Files.walk(fullPath,1)) {
             return paths
                     .filter(path -> !path.equals(fullPath)) 
                     .map(Path::toFile)
