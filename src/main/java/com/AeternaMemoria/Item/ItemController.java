@@ -1,37 +1,35 @@
 package com.AeternaMemoria.Item;
 
-import java.io.File;
-import java.io.IOException;
-import java.util.ArrayList;
-import java.util.List;
-
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 
+import java.io.IOException;
+import java.util.List;
 
 @RestController
 @RequestMapping("/api")
 public class ItemController {
     
-    private final ItemCrawler itemCrawler;
+    private final ItemService itemService; 
     
     @Autowired
-    public ItemController(ItemCrawler itemCrawler) {
-        this.itemCrawler = itemCrawler;
+    public ItemController(ItemService itemService) {
+        this.itemService = itemService;
     }
+
+    @GetMapping("/items/{endpoint}")
+    public List<Item> getItems(@PathVariable String endpoint) throws IOException {
+        System.out.println(endpoint);
+        endpoint = endpoint.replace('.', '/'); 
+        System.out.println(endpoint);
+        return itemService.getItemsFromEndpoint(endpoint);
+    }
+
     @GetMapping("/items")
-    public List<Item> getItems() throws IOException {
-        List<Item> items = new ArrayList<>();
-        for(File file : itemCrawler.listAllFiles()) {
-            String name = file.getName();
-            int size = (int) file.length();
-            String user = System.getProperty("user.name");
-            Type type = file.isDirectory() ? Type.directory : Type.file;
-            String path = file.getPath();
-            items.add(new Item(name, size, user, type, path));
-        }
-        return items;
+    public List<Item> getRootItems() throws IOException {
+        return itemService.getItemsFromEndpoint("");
     }
 }

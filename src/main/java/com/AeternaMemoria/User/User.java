@@ -1,15 +1,18 @@
 package com.AeternaMemoria.User;
 
+import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import lombok.Getter;
 import lombok.Setter;
+import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.core.userdetails.UserDetails;
 
-
-
+import java.util.Collection;
 
 @Getter
 @Setter
-public class User {
+@Entity(name = "users")
+public class User implements UserDetails{
     @Id
     private Long id;
 
@@ -17,5 +20,21 @@ public class User {
 
     private String password;
 
+    @Override
+    public Collection<? extends GrantedAuthority> getAuthorities() {
+        throw new UnsupportedOperationException("Unimplemented method 'getAuthorities'");
+    }
+
+    @Override
+    public String getPassword() {
+        return password;
+    }
+
+    @Override
+    public String getUsername() {
+        return username;
+    }
+
+    
 
 }
