@@ -51,7 +51,7 @@ public class ItemService {
 
             
             Path relativePath = baseLocationPath.relativize(file.toPath().toAbsolutePath().normalize());
-            String path = relativePath.toString().replace("\\", "."); 
+            String path = relativePath.toString().replace("\\", "*"); 
             return new Item(name, size, owner, type, path);
         } catch (IOException e) {
             throw new RuntimeException("Could not read file metadata for: " + file.getName(), e);

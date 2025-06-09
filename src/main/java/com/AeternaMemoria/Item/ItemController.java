@@ -23,8 +23,7 @@ public class ItemController {
     @GetMapping("/items/{endpoint}")
     public List<Item> getItems(@PathVariable String endpoint) throws IOException {
         System.out.println(endpoint);
-        endpoint = endpoint.replace('.', '/'); 
-        System.out.println(endpoint);
+        endpoint = endpoint.replace('*', '/'); 
         return itemService.getItemsFromEndpoint(endpoint);
     }
 
