@@ -33,7 +33,6 @@ public class ItemDownloadController {
     @GetMapping("/download/{fileName:.+}")
     public ResponseEntity<StreamingResponseBody> downloadLargeFile(@PathVariable String fileName) {
         fileName = fileName.replace('*', '/'); 
-        System.out.println(fileName);
         try {
             Path filePath = this.fileStorageLocation.resolve(fileName).normalize();
             File file = filePath.toFile();

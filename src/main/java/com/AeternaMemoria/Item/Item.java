@@ -11,8 +11,9 @@ import lombok.Setter;
 @Setter
 public class Item {
     String name;
-    int size;
+    long size;
     String user;
     Type type;
     String path;
+
 }

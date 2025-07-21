@@ -35,7 +35,7 @@ public class AuthenticationController {
         if(!userService.checkIfUserExists(user.getUsername())) {
             user.setPassword(passwordEncoder.encode(user.getPassword()));
             userService.saveUser(user);
-            return ResponseEntity.ok("User registered successfully!");
+            return ResponseEntity.ok("User registered successfully!" + user.getUsername());
         }
         else{
             return ResponseEntity.status(HttpStatus.CONFLICT).body("User already exists!");

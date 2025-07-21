@@ -15,11 +15,10 @@ import java.util.stream.Stream;
 @Component
 public class ItemCrawler {
 
-    private Path basePath;
-
+    private final Path basePath;
 
     public ItemCrawler(@Value("${file.storage.base-path}") String basePath) {
-        this.basePath = Paths.get(basePath).toAbsolutePath();
+        this.basePath = Paths.get(basePath).toAbsolutePath().normalize();
     }
 
     public List<File> listAllFiles(String endpoint) throws IOException {
@@ -30,14 +29,12 @@ public class ItemCrawler {
         }
 
         if (!Files.exists(fullPath) || !Files.isDirectory(fullPath)) {
-             return List.of(); 
+            return List.of();
         }
 
-        try (Stream<Path> paths = Files.walk(fullPath,1)) {
-            return paths
-                    .filter(path -> !path.equals(fullPath)) 
-                    .map(Path::toFile)
-                    .collect(Collectors.toList());
+        try (Stream<Path> paths = Files.list(fullPath)) {
+            return paths.map(Path::toFile)
+                        .collect(Collectors.toList());
         }
     }
 }
